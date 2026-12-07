@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The One Piece Slander Terminal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #0b0c10;
+      color: #f3f4f6;
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 2px solid #dc2626;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .lang-btn {
+      background: #1f232e;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn:hover {
+      background: #2b303e;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: #9ca3af;
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .card {
+      background: #14161d;
+      border: 1px solid #262a36;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.35rem;
+      color: #fca5a5;
+    }
+    .slander-box {
+      background: #1d1215;
+      border-left: 4px solid #ef4444;
+      padding: 16px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    button.primary {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button.primary:hover { background: #b91c1c; }
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="number"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #2f3545;
+      background: #0b0c10;
+      color: #fff;
+      font-size: 1rem;
+      width: 140px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stat {
+      background: #0b0c10;
+      border: 1px solid #262a36;
+      padding: 14px;
+      border-radius: 8px;
+    }
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ef4444;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    strong { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <span class="tag" id="ui-tag">Official Hater Archive</span>
+      <button class="lang-btn" id="lang-toggle">Español 🇪🇸</button>
+    </div>
+    <h1 id="ui-title">The One Piece Slander Terminal</h1>
+    <p class="subtitle" id="ui-subtitle">"Trust me bro, it gets good around episode 640 once they finish running up the stairs."</p>
+  </header>
+
+  <section class="card">
+    <h2 id="ui-sec1-title">1. Live Slander Generator</h2>
+    <div class="slander-box" id="slander-display"></div>
+    <button class="primary" id="next-slander">Generate More Slander</button>
+  </section>
+
+  <section class="card">
+    <h2 id="ui-sec2-title">2. Time Wasted Calculator</h2>
+    <p id="ui-calc-desc">Enter how many episodes you endured to see what you actually watched:</p>
+    <div class="calc-row">
+      <input type="number" id="ep-input" value="1100" min="1" max="2000" />
+      <button class="primary" id="calc-btn">Calculate Damage</button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-num" id="hours-wasted">440 hrs</div>
+        <div class="stat-label" id="ui-stat1">Total Hours Lost</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="recap-hours">132 hrs</div>
+        <div class="stat-label" id="ui-stat2">Intros, Recaps & Title Cards</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stare-hours">176 hrs</div>
+        <div class="stat-label" id="ui-stat3">Characters Staring & Sweating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="actual-plot">44 hrs</div>
+        <div class="stat-label" id="ui-stat4">Actual Plot Progression</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="ui-sec3-title">3. The Indictment (Core Crimes)</h2>
+    <ul id="crimes-list"></ul>
+  </section>
+
+  <script>
+    const content = {
+      en: {
+        toggleBtn: "Español 🇪🇸",
+        tag: "Official Hater Archive",
+        title: "The One Piece Slander Terminal",
+        subtitle: "\"Trust me bro, it gets good around episode 640 once they finish running up the stairs.\"",
+        sec1Title: "1. Live Slander Generator",
+        nextBtn: "Generate More Slander",
+        sec2Title: "2. Time Wasted Calculator",
+        calcDesc: "Enter how many episodes you endured to see what you actually watched:",
+        calcBtn: "Calculate Damage",
+        stat1: "Total Hours Lost",
+        stat2: "Intros, Recaps & Title Cards",
+        stat3: "Characters Staring & Sweating",
+        stat4: "Actual Plot Progression",
+        sec3Title: "3. The Indictment (Core Crimes)",
+        slanders: [
+          "Toei Animation adapted half a manga chapter into 24 minutes by showing 14 reaction shots of background villagers gasping and 6 minutes of Rebecca's flashback for the 48th time.",
+          "One Piece fans will look you dead in the eye and say 'skipping Skypiea is a crime' when literally nothing happens until the final bell rings 40 episodes later.",
+          "Every post-timeskip arc has the exact same blueprint: Luffy gets lost, princess cries, ticking time-bomb cage shrinks, Luffy punches big guy really hard, banquet.",
+          "Pell tanked a city-level bomb to the face and walked it off, permanently erasing any emotional weight from every 'sacrifice' scene for the rest of the series.",
+          "Half of Wano's runtime was sumo wrestlers clapping and Beast Pirates grunting while Luffy ran through hallways like a Scooby-Doo chase.",
+          "You could watch the entire Breaking Bad series, Better Call Saul, and Lord of the Rings extended editions twice in the time it takes Luffy to finish fighting Katakuri."
+        ],
+        crimes: [
+          {
+            head: "Zero Stakes & Fake-Out Deaths:",
+            body: " A character gets vaporized by a literal nuclear bomb at point-blank range, cries dramatically, and shows up 15 chapters later with a single bandage on their forehead."
+          },
+          {
+            head: "The Dressrosa Staircase Marathon:",
+            body: " 118 episodes to cover a single afternoon. Luffy spent four months running up one flight of stairs while side characters took turns yelling his name."
+          },
+          {
+            head: "1998 Dragon Ball Z Sound Effects:",
+            body: " Multi-million-dollar modern animation ruined by the exact same recycled laser and punch audio files from the Clinton administration."
+          },
+          {
+            head: "\"THAT Man in THAT Place\":",
+            body: " 27 years of mystery box writing where characters speak exclusively in silhouettes and vague pronouns so Oda never has to commit to an answer."
+          },
+          {
+            head: "Stockholm Syndrome Pacing:",
+            body: " Fans bragging that a series 'gets peak' after 400 hours isn't a flex—it's a hostage situation."
+          }
+        ]
+      },
+      es: {
+        toggleBtn: "English 🇺🇸",
+        tag: "Archivo Oficial de Haters",
+        title: "La Terminal del Slander a One Piece",
+        subtitle: "\"Confía bro, se pone bueno por el episodio 640 cuando terminan de subir las escaleras.\"",
+        sec1Title: "1. Generador de Factos en Vivo",
+        nextBtn: "Generar Más Slander",
+        sec2Title: "2. Calculadora de Tiempo Desperdiciado",
+        calcDesc: "Ingresa cuántos episodios soportaste para ver qué viste realmente:",
+        calcBtn: "Calcular el Daño",
+        stat1: "Horas Totales Perdidas",
+        stat2: "Intros, Resúmenes y Títulos",
+        stat3: "Personajes Mirándose y Sudando",
+        stat4: "Avance Real de la Trama",
+        sec3Title: "3. La Acusación (Crímenes Principales)",
+        slanders: [
+          "Toei Animation adaptó medio capítulo del manga en 24 minutos poniendo 14 planos de aldeanos random jadeando y 6 minutos del flashback de Rebecca por vez número 48.",
+          "Los fans de One Piece te miran a los ojos y dicen 'saltarse Skypiea es un crimen' cuando literalmente no pasa nada hasta que suena la campana 40 episodios después.",
+          "Cada arco post-timeskip tiene exactamente la misma plantilla: Luffy se pierde, una princesa llora, una jaula mortal se encoge, Luffy golpea muy fuerte al malo, banquete.",
+          "Pell recibió una bomba capaz de destruir una ciudad en toda la cara y salió caminando, borrando para siempre cualquier peso emocional de cada 'sacrificio' en la serie.",
+          "La mitad de Wano fueron luchadores de sumo aplaudiendo y Piratas Bestia gruñendo mientras Luffy corría por pasillos como en una persecución de Scooby-Doo.",
+          "Podrías ver todo Breaking Bad, Better Call Saul y las versiones extendidas de El Señor de los Anillos dos veces en lo que tarda Luffy en terminar de pelear contra Katakuri."
+        ],
+        crimes: [
+          {
+            head: "Cero Consecuencias y Muertes Falsas:",
+            body: " Un personaje es vaporizado por una bomba nuclear a quemarropa, todos lloran dramáticamente y aparece 15 capítulos después con una sola curita en la frente."
+          },
+          {
+            head: "El Maratón de las Escaleras de Dressrosa:",
+            body: " 118 episodios para cubrir una sola tarde. Luffy pasó cuatro meses subiendo un tramo de escaleras mientras personajes secundarios se turnaban para gritar su nombre."
+          },
+          {
+            head: "Efectos de Sonido de Dragon Ball Z de 1998:",
+            body: " Animación moderna multimillonaria arruinada por exactamente los mismos archivos reciclados de láseres y golpes de hace casi 30 años."
+          },
+          {
+            head: "\"ESE Hombre en ESE Lugar\":",
+            body: " 27 años de puro humo donde los personajes hablan exclusivamente con siluetas y pronombres vagos para que Oda nunca tenga que dar una respuesta concreta."
+          },
+          {
+            head: "Ritmo de Síndrome de Estocolmo:",
+            body: " Que los fans presuman que una serie 'se vuelve obra maestra' después de 400 horas no es un logro, es un secuestro."
+          }
+        ]
+      }
+    };
+
+    let currentLang = "en";
+    let slanderIdx = 0;
+
+    function renderLanguage() {
+      const t = content[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("lang-toggle").textContent = t.toggleBtn;
+      document.getElementById("ui-tag").textContent = t.tag;
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("ui-sec1-title").textContent = t.sec1Title;
+      document.getElementById("next-slander").textContent = t.nextBtn;
+      document.getElementById("ui-sec2-title").textContent = t.sec2Title;
+      document.getElementById("ui-calc-desc").textContent = t.calcDesc;
+      document.getElementById("calc-btn").textContent = t.calcBtn;
+      document.getElementById("ui-stat1").textContent = t.stat1;
+      document.getElementById("ui-stat2").textContent = t.stat2;
+      document.getElementById("ui-stat3").textContent = t.stat3;
+      document.getElementById("ui-stat4").textContent = t.stat4;
+      document.getElementById("ui-sec3-title").textContent = t.sec3Title;
+
+      document.getElementById("slander-display").textContent = t.slanders[slanderIdx % t.slanders.length];
+
+      const listEl = document.getElementById("crimes-list");
+      listEl.innerHTML = "";
+      t.crimes.forEach((crime) => {
+        const li = document.createElement("li");
+        const strong = document.createElement("strong");
+        strong.textContent = crime.head;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(crime.body));
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateCalc() {
+      const eps = Math.max(1, Number(document.getElementById("ep-input").value) || 0);
+      const totalHours = Math.round((eps * 24) / 60);
+      document.getElementById("hours-wasted").textContent = `${totalHours} hrs`;
+      document.getElementById("recap-hours").textContent = `${Math.round(totalHours * 0.3)} hrs`;
+      document.getElementById("stare-hours").textContent = `${Math.round(totalHours * 0.4)} hrs`;
+      document.getElementById("actual-plot").textContent = `${Math.round(totalHours * 0.1)} hrs`;
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "es" : "en";
+      renderLanguage();
+    });
+
+    document.getElementById("next-slander").addEventListener("click", () => {
+      slanderIdx = (slanderIdx + 1) % content[currentLang].slanders.length;
+      document.getElementById("slander-display").textContent = content[currentLang].slanders[slanderIdx];
+    });
+
+    document.getElementById("calc-btn").addEventListener("click", updateCalc);
+
+    // Initialize page text on load
+    renderLanguage();
+  </script>
+</body>
+</html>
